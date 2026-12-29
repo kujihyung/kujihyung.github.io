@@ -308,6 +308,66 @@ svg.icon {
   color: rgba(242, 242, 244, 0.88);
 }
 
+.contact-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 600px) {
+  .contact-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.contact-link-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-input);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.contact-link-item:hover,
+.contact-link-item:active {
+  border-color: rgba(242, 242, 244, 0.36);
+  background: #0f0f14;
+}
+
+.contact-link-label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.contact-link-value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text);
+}
+
+.mail-action {
+  display: none;
+  margin-top: 12px;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  align-items: center;
+  justify-content: center;
+}
+
+.mail-action.is-visible { display: inline-flex; }
+
 .inquiry-title {
   font-size: 20px;
   font-weight: 600;
@@ -583,6 +643,16 @@ svg.icon {
               <p>작곡가 구지형입니다.</p>
               <p>방송, 영화 및 콘텐츠 음악 제작과 관련한 공식적인 업무 제안이나 협업 문의는 이메일 또는 하단의 문의하기를 통해 남겨주시기 바랍니다. 보내주신 소중한 제안은 확인하는 대로 신속하고 상세하게 답변드리도록 하겠습니다.<br>성공적인 프로젝트를 위한 첫걸음을 함께해 주셔서 감사합니다.</p>
             </div>
+            <div class="contact-links">
+              <a class="contact-link-item" href="tel:010-2106-6776">
+                <span class="contact-link-label">Tel</span>
+                <span class="contact-link-value">010-2106-6776</span>
+              </a>
+              <a class="contact-link-item" href="mailto:9jhwork@gmail.com">
+                <span class="contact-link-label">Email</span>
+                <span class="contact-link-value">9jhwork@gmail.com</span>
+              </a>
+            </div>
           </div>
 
           <div class="contact-box">
@@ -605,6 +675,7 @@ svg.icon {
               <button class="submit-btn" type="submit">문의하기</button>
             </form>
             <div class="form-status" id="formStatus" role="status"></div>
+            <a class="mail-action" id="mailAction" href="mailto:9jhwork@gmail.com">9jhwork@gmail.com으로 메일 앱 열기</a>
           </div>
         </div>
       </div>
@@ -709,7 +780,8 @@ backdrop.addEventListener('click', (e) => {
 
 const inquiryForm = document.getElementById('inquiryForm');
 const formStatus = document.getElementById('formStatus');
-const CONTACT_EMAIL = '';
+const mailAction = document.getElementById('mailAction');
+const CONTACT_EMAIL = '9jhwork@gmail.com';
 
 inquiryForm.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -718,14 +790,11 @@ inquiryForm.addEventListener('submit', (e) => {
   const message = document.getElementById('inqMessage').value.trim();
   if (!name || !email || !message) return;
 
-  if (CONTACT_EMAIL) {
-    const subject = encodeURIComponent(`[음악 제작 문의] ${name}`);
-    const body = encodeURIComponent(`성함/소속: ${name}\n회신 이메일: ${email}\n\n${message}`);
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    formStatus.textContent = '이메일 앱으로 문의 내용을 열어 드렸습니다.';
-  } else {
-    formStatus.textContent = '수신 이메일 주소 연결 전입니다. 이메일 주소를 설정하면 바로 전송되도록 연결됩니다.';
-  }
+  const subject = encodeURIComponent(`[음악 제작 문의] ${name}`);
+  const body = encodeURIComponent(`성함/소속: ${name}\n회신 이메일: ${email}\n\n${message}`);
+  mailAction.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  mailAction.classList.add('is-visible');
+  formStatus.textContent = '문의 내용이 준비되었습니다. 아래 버튼을 누르시면 메일 앱에서 바로 발송하실 수 있습니다.';
   formStatus.classList.add('is-visible');
 });
 
