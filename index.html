@@ -249,10 +249,10 @@ section {
   color: var(--fg);
 }
 
-/* Works — Score Stand Softly Melting Behind the 14-Poster Wall */
+/* Works — Score Stand Fixed/Sticky Full-Viewport Behind Scrolling 14-Poster Wall */
 .works {
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
   background: #050505;
   border-top: 1px solid var(--line-soft);
   border-bottom: 1px solid var(--line-soft);
@@ -263,26 +263,35 @@ section {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  overflow: hidden;
 }
 
-.works-bg img {
+.works-bg-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #050505;
+}
+
+.works-bg-sticky img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 26%;
-  opacity: 0.58;
+  object-position: 50% 44%;
+  opacity: 0.56;
   filter: brightness(0.95) contrast(1.12) saturate(0.92);
-  transform: scale(1.02);
+  display: block;
 }
 
-.works-bg::after {
+.works-bg-sticky::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(66% 58% at 50% 28%, rgba(5, 5, 5, 0.08) 0%, rgba(5, 5, 5, 0.52) 66%, rgba(5, 5, 5, 0.92) 100%),
-    linear-gradient(180deg, #050505 0%, rgba(5, 5, 5, 0.14) 16%, rgba(5, 5, 5, 0.28) 68%, #050505 100%);
+    radial-gradient(66% 58% at 50% 44%, rgba(5, 5, 5, 0.08) 0%, rgba(5, 5, 5, 0.52) 66%, rgba(5, 5, 5, 0.92) 100%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.72) 0%, rgba(5, 5, 5, 0.14) 18%, rgba(5, 5, 5, 0.18) 80%, rgba(5, 5, 5, 0.88) 100%);
 }
 
 .works > .section-top,
@@ -842,7 +851,9 @@ footer a:hover { color: var(--fg); }
     <!-- Works — Score Stand Softly Blended Behind 14 Posters -->
     <section class="works" id="works">
       <div class="works-bg" aria-hidden="true">
-        <img src="images/score-stand.webp" alt="">
+        <div class="works-bg-sticky">
+          <img src="images/score-stand.webp" alt="">
+        </div>
       </div>
       <div class="section-top">
         <div>
