@@ -107,10 +107,10 @@ header {
   color: var(--gold);
 }
 
-/* Hero — Cinematic Orchestra Photo + Editorial Serif + Orbital Lines */
+/* Hero — 5s Crossfade Portrait Slideshow + Editorial Serif + Orbital Lines */
 .hero {
   position: relative;
-  min-height: 92svh;
+  min-height: 94svh;
   display: flex;
   align-items: center;
   padding: 14vh 6% 18vh;
@@ -118,25 +118,88 @@ header {
   background: #050505;
 }
 
-.hero-bg {
+.hero-slides {
   position: absolute;
   inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.8s ease-in-out;
+  will-change: opacity;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+}
+
+.hero-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 42%;
-  opacity: 0.62;
-  filter: saturate(0.92) contrast(1.06);
-  pointer-events: none;
+  opacity: 0.56;
+  filter: brightness(0.80) contrast(1.06) saturate(0.76);
+}
+
+.hero-slide.slide-suit img { object-position: 62% 20%; }
+.hero-slide.slide-jacket img { object-position: 58% 18%; }
+.hero-slide.slide-white img { object-position: 58% 20%; }
+
+@media (min-width: 900px) {
+  .hero-slide img {
+    width: 66%;
+    left: 34%;
+    right: 0;
+    position: absolute;
+    opacity: 0.64;
+  }
+  .hero-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    left: 34%;
+    background: linear-gradient(90deg, #050505 0%, rgba(5, 5, 5, 0.58) 26%, rgba(5, 5, 5, 0.08) 65%, rgba(5, 5, 5, 0.45) 100%);
+    z-index: 1;
+  }
 }
 
 .hero-scrim {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background:
-    linear-gradient(90deg, rgba(5, 5, 5, 0.88) 0%, rgba(5, 5, 5, 0.56) 46%, rgba(5, 5, 5, 0.28) 100%),
-    linear-gradient(180deg, rgba(5, 5, 5, 0.58) 0%, rgba(5, 5, 5, 0.08) 42%, rgba(5, 5, 5, 0.96) 96%, #050505 100%);
+    linear-gradient(90deg, rgba(5, 5, 5, 0.94) 0%, rgba(5, 5, 5, 0.62) 44%, rgba(5, 5, 5, 0.18) 100%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.64) 0%, rgba(5, 5, 5, 0.08) 38%, rgba(5, 5, 5, 0.94) 94%, #050505 100%);
   pointer-events: none;
+}
+
+.hero-dots {
+  position: absolute;
+  z-index: 3;
+  right: 6%;
+  bottom: 7%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 169, 110, 0.72);
+  background: transparent;
+  padding: 0;
+  transition: background 0.35s ease, transform 0.35s ease;
+}
+
+.hero-dot.is-active {
+  background: var(--gold);
+  transform: scale(1.18);
 }
 
 .hero::before,
@@ -441,84 +504,39 @@ section {
   pointer-events: none;
 }
 
-/* Quiet Darkroom Interlude — Existing Score Stand + 2 Blended Studio Portraits */
+/* Quiet Darkroom Interlude — Full-Width Orchestra Atmosphere */
 .interlude {
-  padding: 20px 6% 96px;
+  padding: 0 6% 96px;
   background: var(--bg);
 }
 
-.interlude-strip {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-@media (min-width: 760px) {
-  .interlude-strip {
-    grid-template-columns: 0.85fr 1.3fr 0.85fr;
-    gap: 20px;
-    align-items: center;
-  }
-}
-
-.fade-frame {
+.orchestra-banner {
   position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 7;
   overflow: hidden;
-  background: var(--bg);
+  background: #050505;
 }
 
-.fade-frame.is-portrait {
-  aspect-ratio: 3 / 4;
-}
-
-.fade-frame.is-stage {
-  aspect-ratio: 16 / 10;
-}
-
-.fade-frame img {
+.orchestra-banner img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 44%;
   display: block;
-  transition: opacity 0.6s ease, filter 0.6s ease;
+  opacity: 0.62;
+  filter: brightness(0.84) contrast(1.08) saturate(0.86);
 }
 
-.fade-frame.is-portrait img {
-  object-position: 50% 20%;
-  opacity: 0.42;
-  filter: brightness(0.76) contrast(1.06) saturate(0.55);
-}
-
-.fade-frame.is-stage img {
-  opacity: 0.78;
-  filter: brightness(0.86) contrast(1.08);
-}
-
-.fade-frame::after {
+.orchestra-banner::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(68% 72% at 50% 44%, rgba(5, 5, 5, 0) 24%, rgba(5, 5, 5, 0.78) 78%, #050505 100%),
-    linear-gradient(180deg, rgba(5, 5, 5, 0.75) 0%, rgba(5, 5, 5, 0) 22%, rgba(5, 5, 5, 0) 74%, #050505 100%);
+    radial-gradient(72% 78% at 50% 50%, rgba(5, 5, 5, 0) 26%, rgba(5, 5, 5, 0.72) 78%, #050505 100%),
+    linear-gradient(180deg, #050505 0%, rgba(5, 5, 5, 0) 24%, rgba(5, 5, 5, 0) 74%, #050505 100%);
   pointer-events: none;
-}
-
-.fade-frame.is-portrait:hover img {
-  opacity: 0.58;
-  filter: brightness(0.84) contrast(1.08) saturate(0.68);
-}
-
-@media (max-width: 759px) {
-  .interlude-strip {
-    grid-template-columns: 1fr 1fr;
-  }
-  .fade-frame.is-stage {
-    grid-column: 1 / -1;
-    order: -1;
-  }
 }
 
 .about-copy {
@@ -871,9 +889,19 @@ footer a:hover { color: var(--fg); }
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero (5s Crossfade Portrait Slideshow) -->
     <section class="hero" id="home">
-      <img class="hero-bg" src="images/hero-orchestra.webp" alt="">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide slide-suit is-active">
+          <img src="images/portrait-suit.webp" alt="">
+        </div>
+        <div class="hero-slide slide-jacket">
+          <img src="images/portrait-jacket.webp" alt="">
+        </div>
+        <div class="hero-slide slide-white">
+          <img src="images/portrait-white.webp" alt="">
+        </div>
+      </div>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-content">
         <div class="eyebrow">Composer</div>
@@ -881,6 +909,11 @@ footer a:hover { color: var(--fg); }
         <p class="hero-kr">구 지 형</p>
       </div>
       <a class="scroll-cue" href="#works">Scroll to explore</a>
+      <div class="hero-dots" role="group" aria-label="히어로 사진 전환">
+        <button class="hero-dot is-active" type="button" data-slide="0" aria-label="사진 1"></button>
+        <button class="hero-dot" type="button" data-slide="1" aria-label="사진 2"></button>
+        <button class="hero-dot" type="button" data-slide="2" aria-label="사진 3"></button>
+      </div>
     </section>
 
     <!-- Works Poster Wall -->
@@ -902,11 +935,11 @@ footer a:hover { color: var(--fg); }
       <div class="poster-grid" id="posterGrid"></div>
     </section>
 
-    <!-- About & Feathered Suit Portrait -->
+    <!-- About & Score Stand Atmosphere -->
     <section class="about" id="about">
       <div class="about-grid">
-        <div class="about-photo-wrap">
-          <img src="images/portrait-suit.webp" alt="구지형 프로필" loading="lazy">
+        <div class="about-photo-wrap" style="aspect-ratio:16/10;max-width:560px">
+          <img src="images/score-stand.webp" alt="악보대 조명" loading="lazy" style="object-position:50% 48%;opacity:0.86">
         </div>
         <div class="about-copy">
           <div class="kicker">About</div>
@@ -928,18 +961,10 @@ footer a:hover { color: var(--fg); }
       </div>
     </section>
 
-    <!-- Quiet Darkroom Visual Interlude (Score Stand + Blended Portraits) -->
-    <div class="interlude" aria-label="스튜디오 및 프로필 분위기 이미지">
-      <div class="interlude-strip">
-        <div class="fade-frame is-portrait">
-          <img src="images/portrait-jacket.webp" alt="구지형 프로필" loading="lazy">
-        </div>
-        <div class="fade-frame is-stage">
-          <img src="images/score-stand.webp" alt="악보대 조명" loading="lazy">
-        </div>
-        <div class="fade-frame is-portrait">
-          <img src="images/portrait-white.webp" alt="구지형 프로필" loading="lazy">
-        </div>
+    <!-- Quiet Darkroom Orchestra Interlude -->
+    <div class="interlude" aria-hidden="true">
+      <div class="orchestra-banner">
+        <img src="images/hero-orchestra.webp" alt="" loading="lazy">
       </div>
     </div>
 
@@ -1102,6 +1127,32 @@ inquiryForm.addEventListener('submit', (e) => {
 });
 
 renderWorks();
+
+// Hero 5-second crossfade portrait slideshow
+const heroSlides = Array.from(document.querySelectorAll('.hero-slide'));
+const heroDots = Array.from(document.querySelectorAll('.hero-dot'));
+let currentSlide = 0;
+let slideTimer = null;
+
+function goToSlide(index) {
+  currentSlide = (index + heroSlides.length) % heroSlides.length;
+  heroSlides.forEach((s, i) => s.classList.toggle('is-active', i === currentSlide));
+  heroDots.forEach((d, i) => d.classList.toggle('is-active', i === currentSlide));
+}
+
+function startSlideshow() {
+  if (slideTimer) clearInterval(slideTimer);
+  slideTimer = setInterval(() => goToSlide(currentSlide + 1), 5000);
+}
+
+heroDots.forEach((dot) => {
+  dot.addEventListener('click', () => {
+    goToSlide(Number(dot.dataset.slide));
+    startSlideshow();
+  });
+});
+
+if (heroSlides.length > 1) startSlideshow();
 </script>
 </body>
 </html>
