@@ -6,40 +6,24 @@
 <title>구지형 · Ku Ji Hyung</title>
 <style>
 :root {
-  --bg: #ffffff;
-  --bg-subtle: #f5f5f7;
-  --surface: #ffffff;
-  --surface-elevated: rgba(255, 255, 255, 0.82);
-  --text: #1d1d1f;
-  --text-secondary: #6e6e73;
-  --text-tertiary: #86868b;
-  --line: rgba(0, 0, 0, 0.08);
-  --line-strong: rgba(0, 0, 0, 0.14);
-  --pill-bg: #1d1d1f;
-  --pill-text: #ffffff;
-  --shadow-poster: 0 14px 32px rgba(0, 0, 0, 0.12);
-  --shadow-soft: 0 22px 54px rgba(0, 0, 0, 0.08);
-  --radius-xl: 28px;
+  --bg: #08080a;
+  --bg-subtle: #0d0d10;
+  --surface: #121216;
+  --surface-elevated: rgba(10, 10, 13, 0.78);
+  --surface-input: #0a0a0d;
+  --text: #f2f2f4;
+  --text-secondary: #9a9aa2;
+  --text-tertiary: #6e6e77;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --pill-bg: #f2f2f4;
+  --pill-text: #08080a;
+  --shadow-poster: 0 22px 48px rgba(0, 0, 0, 0.62);
+  --shadow-soft: 0 30px 70px rgba(0, 0, 0, 0.58);
+  --radius-xl: 26px;
+  --radius-md: 14px;
   --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --bg-subtle: #0b0b0d;
-    --surface: #141416;
-    --surface-elevated: rgba(16, 16, 18, 0.82);
-    --text: #f5f5f7;
-    --text-secondary: #a1a1a6;
-    --text-tertiary: #86868b;
-    --line: rgba(255, 255, 255, 0.10);
-    --line-strong: rgba(255, 255, 255, 0.18);
-    --pill-bg: #f5f5f7;
-    --pill-text: #000000;
-    --shadow-poster: 0 18px 40px rgba(0, 0, 0, 0.65);
-    --shadow-soft: 0 26px 64px rgba(0, 0, 0, 0.55);
-  }
 }
 
 *, *::before, *::after {
@@ -53,6 +37,7 @@ html {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
+  color-scheme: dark;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -62,14 +47,17 @@ body {
   color: var(--text);
   line-height: 1.5;
   overflow-x: hidden;
-  padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
 }
 
 a { color: inherit; text-decoration: none; }
 
-button {
+button, input, textarea {
   font: inherit;
   color: inherit;
+}
+
+button {
   background: none;
   border: 0;
   cursor: pointer;
@@ -88,13 +76,14 @@ svg.icon {
   stroke-linejoin: round;
 }
 
+/* Sticky Frosted Dark Nav */
 .nav {
   position: sticky;
   top: 0;
   z-index: 40;
   background: var(--surface-elevated);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(160%) blur(22px);
+  -webkit-backdrop-filter: saturate(160%) blur(22px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -113,13 +102,14 @@ svg.icon {
   font-weight: 600;
   font-size: 15px;
   letter-spacing: -0.02em;
+  color: var(--text);
   white-space: nowrap;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
 }
 
 .nav-links a {
@@ -138,39 +128,44 @@ svg.icon {
   padding: 0 20px;
 }
 
+/* Ambient Hero */
 .hero {
-  padding: 72px 0 60px;
+  position: relative;
+  padding: 78px 0 68px;
   text-align: center;
+  overflow: hidden;
+  background: radial-gradient(60% 70% at 50% 32%, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 72%), var(--bg);
 }
 
 @media (min-width: 720px) {
-  .hero { padding: 104px 0 80px; }
+  .hero { padding: 116px 0 92px; }
 }
 
 .hero-title {
-  font-size: clamp(38px, 8vw, 72px);
+  font-size: clamp(40px, 8.2vw, 76px);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.04em;
-  margin: 0 auto 8px;
+  margin: 0 auto 10px;
+  color: var(--text);
 }
 
 .hero-en {
   font-size: clamp(16px, 2.2vw, 20px);
   font-weight: 400;
   color: var(--text-secondary);
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
 }
 
 .section {
-  padding: 64px 0;
+  padding: 68px 0;
   border-top: 1px solid var(--line);
 }
 
 .section-subtle { background: var(--bg-subtle); }
 
 @media (min-width: 720px) {
-  .section { padding: 88px 0; }
+  .section { padding: 92px 0; }
 }
 
 .section-title {
@@ -186,7 +181,7 @@ svg.icon {
   gap: 8px;
   overflow-x: auto;
   padding-bottom: 6px;
-  margin-bottom: 28px;
+  margin-bottom: 30px;
   scrollbar-width: none;
   min-width: 0;
 }
@@ -214,20 +209,20 @@ svg.icon {
 .poster-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 14px;
+  gap: 26px 14px;
 }
 
 @media (min-width: 680px) {
   .poster-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px 22px;
+    gap: 34px 22px;
   }
 }
 
 @media (min-width: 1024px) {
   .poster-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 38px 24px;
+    gap: 40px 24px;
   }
 }
 
@@ -269,6 +264,7 @@ svg.icon {
   letter-spacing: -0.025em;
   line-height: 1.3;
   margin-bottom: 3px;
+  color: var(--text);
   word-break: keep-all;
 }
 
@@ -278,36 +274,136 @@ svg.icon {
   line-height: 1.38;
 }
 
-/* Contact / Message */
+/* Contact Card & Inquiry Form */
+.contact-layout {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 .contact-box {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
-  padding: 40px 26px;
-  max-width: 760px;
-  margin: 0 auto;
+  padding: 36px 24px;
   box-shadow: var(--shadow-soft);
 }
 
 @media (min-width: 720px) {
-  .contact-box { padding: 56px 52px; }
+  .contact-box { padding: 48px 48px; }
 }
 
 .contact-message {
-  font-size: clamp(16px, 2.2vw, 18px);
-  line-height: 1.8;
+  font-size: clamp(15.5px, 2.1vw, 17.5px);
+  line-height: 1.82;
   letter-spacing: -0.015em;
   color: var(--text);
   word-break: keep-all;
 }
 
 .contact-message p + p {
-  margin-top: 18px;
+  margin-top: 16px;
+  color: rgba(242, 242, 244, 0.88);
 }
+
+.inquiry-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-bottom: 20px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 600px) {
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  background: var(--surface-input);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  font-size: 15px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.field textarea {
+  min-height: 132px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: rgba(242, 242, 244, 0.48);
+  background: #0e0e12;
+}
+
+.submit-btn {
+  margin-top: 6px;
+  width: 100%;
+  min-height: 50px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform 0.16s ease, opacity 0.2s ease;
+}
+
+.submit-btn:active { transform: scale(0.985); }
+.submit-btn:hover { opacity: 0.92; }
+
+.form-status {
+  display: none;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.form-status.is-visible { display: block; }
 
 .footer {
   border-top: 1px solid var(--line);
-  padding: 28px 0 12px;
+  padding: 30px 0 12px;
   font-size: 13px;
   color: var(--text-tertiary);
   text-align: center;
@@ -318,9 +414,9 @@ svg.icon {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(0, 0, 0, 0.58);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   display: none;
   align-items: flex-end;
   justify-content: center;
@@ -405,7 +501,7 @@ svg.icon {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--bg-subtle);
+  background: rgba(255, 255, 255, 0.06);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -481,10 +577,34 @@ svg.icon {
 
     <section class="section" id="contact">
       <div class="container">
-        <div class="contact-box">
-          <div class="contact-message">
-            <p>작곡가 구지형입니다.</p>
-            <p>방송, 영화 및 콘텐츠 음악 제작과 관련한 공식적인 업무 제안이나 협업 문의는 이메일 또는 하단의 문의하기를 통해 남겨주시기 바랍니다. 보내주신 소중한 제안은 확인하는 대로 신속하고 상세하게 답변드리도록 하겠습니다.<br>성공적인 프로젝트를 위한 첫걸음을 함께해 주셔서 감사합니다.</p>
+        <div class="contact-layout">
+          <div class="contact-box">
+            <div class="contact-message">
+              <p>작곡가 구지형입니다.</p>
+              <p>방송, 영화 및 콘텐츠 음악 제작과 관련한 공식적인 업무 제안이나 협업 문의는 이메일 또는 하단의 문의하기를 통해 남겨주시기 바랍니다. 보내주신 소중한 제안은 확인하는 대로 신속하고 상세하게 답변드리도록 하겠습니다.<br>성공적인 프로젝트를 위한 첫걸음을 함께해 주셔서 감사합니다.</p>
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <h2 class="inquiry-title">문의하기</h2>
+            <form class="form-grid" id="inquiryForm">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="inqName">성함 / 소속</label>
+                  <input id="inqName" type="text" placeholder="홍길동 / 제작사" required>
+                </div>
+                <div class="field">
+                  <label for="inqEmail">회신 받으실 이메일</label>
+                  <input id="inqEmail" type="email" placeholder="name@example.com" required>
+                </div>
+              </div>
+              <div class="field">
+                <label for="inqMessage">문의 내용</label>
+                <textarea id="inqMessage" placeholder="프로젝트 내용, 일정, 원하시는 작업 범위 등을 남겨 주세요." required></textarea>
+              </div>
+              <button class="submit-btn" type="submit">문의하기</button>
+            </form>
+            <div class="form-status" id="formStatus" role="status"></div>
           </div>
         </div>
       </div>
@@ -585,6 +705,28 @@ document.getElementById('sheetClose').addEventListener('click', closeSheet);
 document.getElementById('sheetCloseBottom').addEventListener('click', closeSheet);
 backdrop.addEventListener('click', (e) => {
   if (e.target === backdrop) closeSheet();
+});
+
+const inquiryForm = document.getElementById('inquiryForm');
+const formStatus = document.getElementById('formStatus');
+const CONTACT_EMAIL = '';
+
+inquiryForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('inqName').value.trim();
+  const email = document.getElementById('inqEmail').value.trim();
+  const message = document.getElementById('inqMessage').value.trim();
+  if (!name || !email || !message) return;
+
+  if (CONTACT_EMAIL) {
+    const subject = encodeURIComponent(`[음악 제작 문의] ${name}`);
+    const body = encodeURIComponent(`성함/소속: ${name}\n회신 이메일: ${email}\n\n${message}`);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    formStatus.textContent = '이메일 앱으로 문의 내용을 열어 드렸습니다.';
+  } else {
+    formStatus.textContent = '수신 이메일 주소 연결 전입니다. 이메일 주소를 설정하면 바로 전송되도록 연결됩니다.';
+  }
+  formStatus.classList.add('is-visible');
 });
 
 renderWorks();
