@@ -3,17 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>구지형 · 음악 포트폴리오</title>
+<title>구지형 · Ku Ji Hyung</title>
 <style>
-/*
-  Direction: Acoustic Poster Gallery — Apple.com & Apple TV+ showcase inspired.
-  Gallery white (#FFFFFF / #F5F5F7) in light mode and true obsidian (#000000 / #0C0C0E)
-  in dark mode, hairline dividers, generous negative space, tight Pretendard display type,
-  and authentic ~1:1.425 vertical key-art poster cards so every drama title and face stays uncropped.
-  Uses pure inline SVG + CSS + relative local WebP files so the exact same build works both
-  inside Pickle mini-apps and on standalone hosting (e.g., GitHub Pages).
-*/
-
 :root {
   --bg: #ffffff;
   --bg-subtle: #f5f5f7;
@@ -24,13 +15,11 @@
   --text-tertiary: #86868b;
   --line: rgba(0, 0, 0, 0.08);
   --line-strong: rgba(0, 0, 0, 0.14);
-  --accent: #0071e3;
   --pill-bg: #1d1d1f;
   --pill-text: #ffffff;
-  --shadow-soft: 0 22px 54px rgba(0, 0, 0, 0.08);
   --shadow-poster: 0 14px 32px rgba(0, 0, 0, 0.12);
+  --shadow-soft: 0 22px 54px rgba(0, 0, 0, 0.08);
   --radius-xl: 28px;
-  --radius-md: 14px;
   --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -46,11 +35,10 @@
     --text-tertiary: #86868b;
     --line: rgba(255, 255, 255, 0.10);
     --line-strong: rgba(255, 255, 255, 0.18);
-    --accent: #2997ff;
     --pill-bg: #f5f5f7;
     --pill-text: #000000;
-    --shadow-soft: 0 26px 64px rgba(0, 0, 0, 0.55);
     --shadow-poster: 0 18px 40px rgba(0, 0, 0, 0.65);
+    --shadow-soft: 0 26px 64px rgba(0, 0, 0, 0.55);
   }
 }
 
@@ -100,7 +88,6 @@ svg.icon {
   stroke-linejoin: round;
 }
 
-/* Sticky Frosted Navigation */
 .nav {
   position: sticky;
   top: 0;
@@ -126,18 +113,7 @@ svg.icon {
   font-weight: 600;
   font-size: 15px;
   letter-spacing: -0.02em;
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
   white-space: nowrap;
-}
-
-.brand span {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-tertiary);
-  font-weight: 400;
-  letter-spacing: 0.04em;
 }
 
 .nav-links {
@@ -154,9 +130,7 @@ svg.icon {
 }
 
 .nav-links a:hover,
-.nav-links a:active {
-  color: var(--text);
-}
+.nav-links a:active { color: var(--text); }
 
 .container {
   max-width: 1160px;
@@ -164,103 +138,30 @@ svg.icon {
   padding: 0 20px;
 }
 
-/* Hero */
 .hero {
-  padding: 64px 0 52px;
+  padding: 72px 0 60px;
   text-align: center;
 }
 
 @media (min-width: 720px) {
-  .hero {
-    padding: 96px 0 68px;
-  }
-}
-
-.hero-eyebrow {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  letter-spacing: -0.01em;
-  margin-bottom: 16px;
+  .hero { padding: 104px 0 80px; }
 }
 
 .hero-title {
-  font-size: clamp(38px, 8vw, 76px);
+  font-size: clamp(38px, 8vw, 72px);
   font-weight: 700;
-  line-height: 1.06;
+  line-height: 1.08;
   letter-spacing: -0.04em;
-  max-width: 14ch;
-  margin: 0 auto 20px;
-  word-break: keep-all;
+  margin: 0 auto 8px;
 }
 
-.hero-sub {
-  font-size: clamp(15px, 2.2vw, 19px);
+.hero-en {
+  font-size: clamp(16px, 2.2vw, 20px);
+  font-weight: 400;
   color: var(--text-secondary);
-  line-height: 1.55;
-  max-width: 36ch;
-  margin: 0 auto 30px;
-  word-break: keep-all;
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 44px;
-}
-
-.hero-stats {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 24px 36px;
-  padding: 18px 28px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.stat-value {
-  font-family: var(--font-mono);
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.stat-label {
-  font-size: 12px;
-  color: var(--text-tertiary);
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 0 24px;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 500;
   letter-spacing: -0.01em;
-  transition: transform 0.16s ease, background 0.2s ease, opacity 0.2s ease;
 }
 
-.btn:active { transform: scale(0.97); }
-.btn-primary { background: var(--pill-bg); color: var(--pill-text); }
-.btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--line-strong); }
-.btn-accent { background: var(--accent); color: #ffffff; }
-
-/* Sections */
 .section {
   padding: 64px 0;
   border-top: 1px solid var(--line);
@@ -268,38 +169,18 @@ svg.icon {
 
 .section-subtle { background: var(--bg-subtle); }
 
-.section-head {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 24px;
-}
-
 @media (min-width: 720px) {
   .section { padding: 88px 0; }
-  .section-head {
-    flex-direction: row;
-    align-items: flex-end;
-    justify-content: space-between;
-    margin-bottom: 32px;
-  }
 }
 
 .section-title {
-  font-size: clamp(28px, 4.8vw, 42px);
+  font-size: clamp(28px, 4.8vw, 40px);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.12;
+  margin-bottom: 24px;
 }
 
-.section-desc {
-  font-size: 15px;
-  color: var(--text-secondary);
-  max-width: 40ch;
-  word-break: keep-all;
-}
-
-/* Filter Strip */
 .filters {
   display: flex;
   gap: 8px;
@@ -330,7 +211,6 @@ svg.icon {
   border-color: var(--pill-bg);
 }
 
-/* Poster Archive Grid */
 .poster-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -398,145 +278,42 @@ svg.icon {
   line-height: 1.38;
 }
 
-/* About */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 36px;
-}
-
-@media (min-width: 760px) {
-  .about-grid {
-    grid-template-columns: 1.15fr 1fr;
-    gap: 64px;
-    align-items: start;
-  }
-}
-
-.bio-lead {
-  font-size: clamp(20px, 2.8vw, 25px);
-  font-weight: 500;
-  line-height: 1.48;
-  letter-spacing: -0.025em;
-  margin-bottom: 18px;
-  word-break: keep-all;
-}
-
-.bio-copy {
-  font-size: 15px;
-  color: var(--text-secondary);
-  line-height: 1.7;
-  word-break: keep-all;
-}
-
-.spec-list { border-top: 1px solid var(--line); }
-
-.spec-row {
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: 108px 1fr;
-  gap: 16px;
-  align-items: baseline;
-}
-
-.spec-label {
-  font-size: 13px;
-  color: var(--text-tertiary);
-  font-weight: 500;
-}
-
-.spec-value {
-  font-size: 15px;
-  color: var(--text);
-  line-height: 1.5;
-  word-break: keep-all;
-}
-
-/* Contact */
+/* Contact / Message */
 .contact-box {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
-  padding: 36px 24px;
-  text-align: center;
+  padding: 40px 26px;
+  max-width: 760px;
+  margin: 0 auto;
   box-shadow: var(--shadow-soft);
 }
 
 @media (min-width: 720px) {
-  .contact-box { padding: 56px 48px; }
+  .contact-box { padding: 56px 52px; }
 }
 
-.contact-title {
-  font-size: clamp(26px, 4.5vw, 38px);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  margin-bottom: 12px;
-}
-
-.contact-desc {
-  font-size: 15px;
-  color: var(--text-secondary);
-  max-width: 40ch;
-  margin: 0 auto 28px;
+.contact-message {
+  font-size: clamp(16px, 2.2vw, 18px);
+  line-height: 1.8;
+  letter-spacing: -0.015em;
+  color: var(--text);
   word-break: keep-all;
 }
 
-.channel-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  max-width: 640px;
-  margin: 28px auto 0;
-  text-align: left;
+.contact-message p + p {
+  margin-top: 18px;
 }
 
-@media (min-width: 600px) {
-  .channel-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-.channel-item {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-  background: var(--bg-subtle);
-}
-
-.channel-name {
-  font-size: 12px;
-  color: var(--text-tertiary);
-  margin-bottom: 4px;
-}
-
-.channel-val {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text);
-}
-
-/* Footer */
 .footer {
   border-top: 1px solid var(--line);
   padding: 28px 0 12px;
   font-size: 13px;
   color: var(--text-tertiary);
+  text-align: center;
 }
 
-.footer-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-@media (min-width: 640px) {
-  .footer-inner {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-}
-
-/* Poster Detail Modal */
+/* Modal */
 .sheet-backdrop {
   position: fixed;
   inset: 0;
@@ -558,7 +335,7 @@ svg.icon {
 
 .sheet {
   width: 100%;
-  max-width: 780px;
+  max-width: 740px;
   max-height: 90vh;
   overflow-y: auto;
   background: var(--surface);
@@ -606,7 +383,7 @@ svg.icon {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .sheet-code {
@@ -635,14 +412,6 @@ svg.icon {
   flex-shrink: 0;
 }
 
-.sheet-note {
-  font-size: 15px;
-  color: var(--text-secondary);
-  line-height: 1.65;
-  margin-bottom: 18px;
-  word-break: keep-all;
-}
-
 .sheet-specs {
   border-top: 1px solid var(--line);
   margin-bottom: 20px;
@@ -652,63 +421,51 @@ svg.icon {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 11px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
   font-size: 14px;
 }
 
 .sheet-spec span:first-child { color: var(--text-tertiary); }
 .sheet-spec span:last-child { text-align: right; font-weight: 500; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  border: 1px solid var(--line-strong);
+  width: 100%;
+}
 </style>
 </head>
 <body>
 
   <header class="nav">
     <div class="nav-inner">
-      <a href="#top" class="brand">Jihyung Koo <span>ARCHIVE</span></a>
+      <a href="#top" class="brand">Ku Ji Hyung</a>
       <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="#archive">Works</a>
-        <a href="#about">About</a>
+        <a href="#works">Works</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <p class="hero-eyebrow">Composer · Music Team</p>
-        <h1 class="hero-title">장면과 호흡을 채워 온 소리들.</h1>
-        <p class="hero-sub">구지형(Jihyung Koo)이 참여한 드라마·시리즈 14편의 포스터 아카이브입니다.</p>
-        <div class="hero-actions">
-          <a href="#archive" class="btn btn-primary">작품 14편 보기</a>
-          <a href="#contact" class="btn btn-secondary">작업 문의</a>
-        </div>
-        <div class="hero-stats" aria-label="아카이브 요약">
-          <div class="stat">
-            <span class="stat-value">14</span>
-            <span class="stat-label">Works</span>
-          </div>
-          <div class="stat">
-            <span class="stat-value">2022–2026</span>
-            <span class="stat-label">Period</span>
-          </div>
-          <div class="stat">
-            <span class="stat-value">Netflix · TV · OTT</span>
-            <span class="stat-label">Platforms</span>
-          </div>
-        </div>
+        <h1 class="hero-title">구지형</h1>
+        <p class="hero-en">Ku Ji Hyung</p>
       </div>
     </section>
 
-    <!-- Poster Archive -->
-    <section class="section section-subtle" id="archive">
+    <section class="section section-subtle" id="works">
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Selected Works</h2>
-          <p class="section-desc">포스터를 누르면 방송 정보와 참여 크레딧 자리가 열립니다.</p>
-        </div>
+        <h2 class="section-title">Works</h2>
 
         <div class="filters" role="tablist" aria-label="연도별 작품 분류">
           <button class="filter-btn is-active" type="button" data-filter="all">전체 (14)</button>
@@ -722,62 +479,12 @@ svg.icon {
       </div>
     </section>
 
-    <!-- About -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">About</h2>
-          <p class="section-desc">각 작품의 세부 참여 크레딧은 정리되는 대로 업데이트됩니다.</p>
-        </div>
-
-        <div class="about-grid">
-          <div>
-            <p class="bio-lead">경희대학교 작곡과를 졸업하고, 드라마와 OTT 시리즈의 음악 작업에 참여하고 있습니다.</p>
-            <p class="bio-copy">Netflix, tvN, SBS, MBC, KBS2, ENA, TVING 등 다양한 플랫폼의 작품에 이름을 올렸습니다. 드라마와 OTT 시리즈의 장면과 호흡에 맞는 음악을 만들고 있습니다.</p>
-          </div>
-
-          <div class="spec-list">
-            <div class="spec-row">
-              <div class="spec-label">이름</div>
-              <div class="spec-value">구지형 (Jihyung Koo)</div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-label">학력</div>
-              <div class="spec-value">경희대학교 작곡과 졸업 (2024.02)</div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-label">참여 분야</div>
-              <div class="spec-value">드라마 · 시리즈 음악</div>
-            </div>
-            <div class="spec-row">
-              <div class="spec-label">기반</div>
-              <div class="spec-value">서울, 대한민국</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section section-subtle" id="contact">
+    <section class="section" id="contact">
       <div class="container">
         <div class="contact-box">
-          <h2 class="contact-title">작업 문의</h2>
-          <p class="contact-desc">작품별 세부 역할과 이메일·SNS 연락처는 정리되는 대로 업데이트됩니다.</p>
-
-          <div class="channel-row">
-            <div class="channel-item">
-              <div class="channel-name">Email</div>
-              <div class="channel-val">준비 중</div>
-            </div>
-            <div class="channel-item">
-              <div class="channel-name">Instagram</div>
-              <div class="channel-val">준비 중</div>
-            </div>
-            <div class="channel-item">
-              <div class="channel-name">YouTube / Link</div>
-              <div class="channel-val">준비 중</div>
-            </div>
+          <div class="contact-message">
+            <p>작곡가 구지형입니다.</p>
+            <p>방송, 영화 및 콘텐츠 음악 제작과 관련한 공식적인 업무 제안이나 협업 문의는 이메일 또는 하단의 문의하기를 통해 남겨주시기 바랍니다. 보내주신 소중한 제안은 확인하는 대로 신속하고 상세하게 답변드리도록 하겠습니다.<br>성공적인 프로젝트를 위한 첫걸음을 함께해 주셔서 감사합니다.</p>
           </div>
         </div>
       </div>
@@ -785,13 +492,9 @@ svg.icon {
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <span>© 2026 Jihyung Koo</span>
-      <span>Drama &amp; Series Music Archive</span>
-    </div>
+    <div class="container">© 2026 Ku Ji Hyung</div>
   </footer>
 
-  <!-- Poster Detail Modal -->
   <div class="sheet-backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet">
       <div class="sheet-grid">
@@ -806,9 +509,8 @@ svg.icon {
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             </button>
           </div>
-          <p class="sheet-note" id="sheetNote"></p>
           <div class="sheet-specs" id="sheetSpecs"></div>
-          <button class="btn btn-secondary" style="width:100%" id="sheetCloseBottom" type="button">닫기</button>
+          <button class="btn" id="sheetCloseBottom" type="button">닫기</button>
         </div>
       </div>
     </div>
@@ -816,188 +518,20 @@ svg.icon {
 
 <script>
 const WORKS = [
-  {
-    id: 'w01',
-    title: '오십프로',
-    english: 'Fifties Professionals',
-    platform: 'MBC 금토 드라마',
-    year: '2026',
-    group: '2026',
-    date: '2026.05.22 첫 방송',
-    cast: '신하균 · 오정세 · 허성태',
-    role: '크레딧 준비 중',
-    poster: 'posters/poster-11.webp',
-    note: '한 물 갔다고 누가 그래? — MBC 금토 드라마.'
-  },
-  {
-    id: 'w02',
-    title: '은애하는 도적님아',
-    english: '',
-    platform: 'KBS2 토일 미니시리즈',
-    year: '2026',
-    group: '2026',
-    date: '2026.01.03 첫 방송',
-    cast: '남지현 · 문상민',
-    role: '크레딧 준비 중',
-    poster: 'posters/poster-12.webp',
-    note: '은애하는 사내 있어? — KBS2 토일 미니시리즈.'
-  },
-  {
-    id: 'w03',
-    title: '마지막 썸머',
-    english: '',
-    platform: 'KBS2 토일 미니시리즈',
-    year: '2025',
-    group: '2025',
-    date: '2025.11.01 첫 방송',
-    cast: '이재욱 · 최성은 · 김건우',
-    role: '크레딧 준비 중',
-    poster: 'posters/poster-03.webp',
-    note: 'KBS2 토일 미니시리즈.'
-  },
-  {
-    id: 'w04',
-    title: '다 이루어질지니',
-    english: '',
-    platform: 'Netflix 시리즈',
-    year: '2025',
-    group: '2025',
-    date: '2025.10.03 공개',
-    cast: '김우빈 · 수지',
-    role: '크레딧 준비 중',
-    poster: 'posters/poster-10.webp',
-    note: '세 가지 소원 그리고 목숨을 건 내기 — Netflix 오리지널 시리즈.'
-  },
-  {
-    id: 'w05',
-    title: '첫, 사랑을 위하여',
-    english: '',
-    platform: 'tvN 월화 드라마',
-    year: '2025',
-    group: '2025',
-    date: '2025.08.04 첫 방송',
-    cast: '염정아 · 박해준 · 최윤지 · 김민규',
-    role: '크레딧 준비 중',
-    poster: 'posters/poster-05.webp',
-    note: '우리는 이제 오늘의 행복을 살기로 했다 — tvN 월화 드라마.'
-  },
-  {
-    id: 'w06',
-    title: '트라이: 우리는 기적이 된다',
-    english: '',
-    platform: 'SBS 금토 드라마',
-    year: '2025',
-    group: '2025',
-    date: '2025.07.25 첫 방송',
-    cast: '윤계상 · 임세미 · 김요한',
-    role: '크레딧 준비 중',
-    poster: 'posters/poster-06.webp',
-    note: 'SBS 금토 드라마.'
-  },
-  {
-    id: 'w07',
-    title: '노무사 노무진',
-    english: '',
-    platform: 'MBC 금토 드라마',
-    year: '2025',
-    group: '2025',
-    date: '2025.05.30 첫 방송',
-    cast: '정경호 · 설인아 · 차학연',
-    role: '크레딧 준비 중',
-    poster: 'posters/poster-01.webp',
-    note: '목숨을 담보로 한 180해 친히 노무 계약 이행기 — MBC 금토 드라마.'
-  },
-  {
-    id: 'w08',
-    title: '나의 완벽한 비서',
-    english: '',
-    platform: 'SBS 금토 드라마',
-    year: '2025',
-    group: '2025',
-    date: '2025.01.03 첫 방송',
-    cast: '한지민 · 이준혁',
-    role: '크레딧 준비 중',
-    poster: 'posters/poster-13.webp',
-    note: '일만 잘하는 CEO와 일도 완벽한 비서의 밀착 케어 로맨스 — SBS 금토 드라마.'
-  },
-  {
-    id: 'w09',
-    title: '나의 해리에게',
-    english: '',
-    platform: 'GENIE TV · ENA',
-    year: '2024',
-    group: '2024',
-    date: '2024.09.23 첫 방송',
-    cast: '신혜선',
-    role: '크레딧 준비 중',
-    poster: 'posters/poster-07.webp',
-    note: 'GENIE TV 오리지널 드라마.'
-  },
-  {
-    id: 'w10',
-    title: '감사합니다',
-    english: '',
-    platform: 'tvN 토일 드라마',
-    year: '2024',
-    group: '2024',
-    date: '2024.07.06 첫 방송',
-    cast: '신하균 · 이정하 · 진구 · 조아람 · 정문성',
-    role: '크레딧 준비 중',
-    poster: 'posters/poster-02.webp',
-    note: '오피스 클린 활극 — 지금부터 감사 시작합니다.'
-  },
-  {
-    id: 'w11',
-    title: '나는 대놓고 신데렐라를 꿈꾼다',
-    english: '',
-    platform: 'TVING 오리지널',
-    year: '2024',
-    group: '2024',
-    date: '2024.05.31 공개',
-    cast: '표예진 · 이준영',
-    role: '크레딧 준비 중',
-    poster: 'posters/poster-08.webp',
-    note: '꿈 많고 욕심 많은 어른이들을 위한 동화 — TVING 오리지널.'
-  },
-  {
-    id: 'w12',
-    title: '웨딩 임파서블',
-    english: '',
-    platform: 'tvN 월화 드라마',
-    year: '2024',
-    group: '2024',
-    date: '2024.02.26 첫 방송',
-    cast: '전종서 · 문상민 · 김도완',
-    role: '크레딧 준비 중',
-    poster: 'posters/poster-14.webp',
-    note: '막상막하 로맨틱 미션 — tvN 월화 드라마.'
-  },
-  {
-    id: 'w13',
-    title: '소용없어 거짓말',
-    english: '',
-    platform: 'tvN 월화 드라마',
-    year: '2023',
-    group: 'early',
-    date: '2023.07.31 첫 방송',
-    cast: '김소현 · 황민현',
-    role: '크레딧 준비 중',
-    poster: 'posters/poster-09.webp',
-    note: '진실 탐지 로맨스 — tvN 월화 드라마.'
-  },
-  {
-    id: 'w14',
-    title: '배드걸프렌드',
-    english: 'BAD GIRLFRIEND',
-    platform: '콬TV · YouTube',
-    year: '2022',
-    group: 'early',
-    date: '2022.07.05 공개',
-    cast: '변서윤 · 박영운 · 혁 · 유정후',
-    role: '크레딧 준비 중',
-    poster: 'posters/poster-04.webp',
-    note: 'WHYNOT 제작 오피스 로맨스 웹드라마.'
-  }
+  { id: 'w01', title: '오십프로', platform: 'MBC 금토 드라마', year: '2026', group: '2026', date: '2026.05.22 첫 방송', cast: '신하균 · 오정세 · 허성태', poster: 'posters/poster-11.webp' },
+  { id: 'w02', title: '은애하는 도적님아', platform: 'KBS2 토일 미니시리즈', year: '2026', group: '2026', date: '2026.01.03 첫 방송', cast: '남지현 · 문상민', poster: 'posters/poster-12.webp' },
+  { id: 'w03', title: '마지막 썸머', platform: 'KBS2 토일 미니시리즈', year: '2025', group: '2025', date: '2025.11.01 첫 방송', cast: '이재욱 · 최성은 · 김건우', poster: 'posters/poster-03.webp' },
+  { id: 'w04', title: '다 이루어질지니', platform: 'Netflix 시리즈', year: '2025', group: '2025', date: '2025.10.03 공개', cast: '김우빈 · 수지', poster: 'posters/poster-10.webp' },
+  { id: 'w05', title: '첫, 사랑을 위하여', platform: 'tvN 월화 드라마', year: '2025', group: '2025', date: '2025.08.04 첫 방송', cast: '염정아 · 박해준 · 최윤지 · 김민규', poster: 'posters/poster-05.webp' },
+  { id: 'w06', title: '트라이: 우리는 기적이 된다', platform: 'SBS 금토 드라마', year: '2025', group: '2025', date: '2025.07.25 첫 방송', cast: '윤계상 · 임세미 · 김요한', poster: 'posters/poster-06.webp' },
+  { id: 'w07', title: '노무사 노무진', platform: 'MBC 금토 드라마', year: '2025', group: '2025', date: '2025.05.30 첫 방송', cast: '정경호 · 설인아 · 차학연', poster: 'posters/poster-01.webp' },
+  { id: 'w08', title: '나의 완벽한 비서', platform: 'SBS 금토 드라마', year: '2025', group: '2025', date: '2025.01.03 첫 방송', cast: '한지민 · 이준혁', poster: 'posters/poster-13.webp' },
+  { id: 'w09', title: '나의 해리에게', platform: 'GENIE TV · ENA', year: '2024', group: '2024', date: '2024.09.23 첫 방송', cast: '신혜선', poster: 'posters/poster-07.webp' },
+  { id: 'w10', title: '감사합니다', platform: 'tvN 토일 드라마', year: '2024', group: '2024', date: '2024.07.06 첫 방송', cast: '신하균 · 이정하 · 진구 · 조아람 · 정문성', poster: 'posters/poster-02.webp' },
+  { id: 'w11', title: '나는 대놓고 신데렐라를 꿈꾼다', platform: 'TVING 오리지널', year: '2024', group: '2024', date: '2024.05.31 공개', cast: '표예진 · 이준영', poster: 'posters/poster-08.webp' },
+  { id: 'w12', title: '웨딩 임파서블', platform: 'tvN 월화 드라마', year: '2024', group: '2024', date: '2024.02.26 첫 방송', cast: '전종서 · 문상민 · 김도완', poster: 'posters/poster-14.webp' },
+  { id: 'w13', title: '소용없어 거짓말', platform: 'tvN 월화 드라마', year: '2023', group: 'early', date: '2023.07.31 첫 방송', cast: '김소현 · 황민현', poster: 'posters/poster-09.webp' },
+  { id: 'w14', title: '배드걸프렌드', platform: '콬TV · YouTube', year: '2022', group: 'early', date: '2022.07.05 공개', cast: '변서윤 · 박영운 · 혁 · 유정후', poster: 'posters/poster-04.webp' }
 ];
 
 let activeFilter = 'all';
@@ -1036,11 +570,9 @@ function openSheet(w) {
   document.getElementById('sheetPoster').innerHTML = `<img src="${w.poster}" alt="${w.title} 포스터">`;
   document.getElementById('sheetCode').textContent = `${w.platform} · ${w.year}`;
   document.getElementById('sheetTitle').textContent = w.title;
-  document.getElementById('sheetNote').textContent = w.note;
   document.getElementById('sheetSpecs').innerHTML = `
     <div class="sheet-spec"><span>공개 / 방영</span><span>${w.date}</span></div>
     <div class="sheet-spec"><span>출연</span><span>${w.cast}</span></div>
-    <div class="sheet-spec"><span>참여 역할</span><span>${w.role}</span></div>
   `;
   backdrop.classList.add('is-open');
 }
